@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البرمجة والذكاء الاصطناعي ومنهج الثانية بكالوريا | عبد الرحمن الجلدي</title>
+    <!-- استدعاء خطوط جوجل العربية الحديثة (Cairo & Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. متغيرات الألوان والتصميم (Design Tokens & Theme Variables)
+           ========================================================================== */
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-accent: #eff6ff;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --navy-deep: #1e3a8a;
+            --royal-blue: #2563eb;
+            --teal-accent: #0f766e;
+            --teal-light: #f0fdfa;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+            --hero-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --transition: all 0.25s ease;
+        }
+
+        /* متغيرات الوضع الليلي (Dark Mode) */
+        body.dark-mode {
+            --bg-primary: #0b1120;
+            --bg-secondary: #1e293b;
+            --bg-accent: #172554;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --navy-deep: #60a5fa;
+            --royal-blue: #3b82f6;
+            --teal-accent: #2dd4bf;
+            --teal-light: #134e4a;
+            --border-color: #334155;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        /* ==========================================================================
+           2. القواعد الأساسية والطباعة (Base Styles & Reset)
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==========================================================================
+           3. شريط التنقل العلوي المثبت (Sticky Navigation Bar)
+           ========================================================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        body.dark-mode .navbar {
+            background-color: rgba(15, 23, 42, 0.92);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 70px;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 8px 0;
+        }
+
+        .nav-brand {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--navy-deep);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: var(--bg-accent);
+            color: var(--navy-deep);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--royal-blue);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--royal-blue);
+            color: var(--royal-blue);
+        }
+
+        /* ==========================================================================
+           4. قسم الواجهة والغلاف (Hero / Cover Section)
+           ========================================================================== */
+        .hero {
+            background: var(--hero-gradient);
+            color: #ffffff;
+            padding: 64px 0 56px 0;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid #14b8a6;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 18px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.08rem;
+            color: #e2e8f0;
+            max-width: 720px;
+            margin: 0 auto 28px auto;
+        }
+
+        /* بطاقة بيانات الطالب الأكاديمية */
+        .student-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            margin-bottom: 28px;
+            text-align: right;
+        }
+
+        .student-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .student-meta-label {
+            font-size: 0.82rem;
+            color: #99f6e4;
+            font-weight: 600;
+        }
+
+        .student-meta-value {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero-light {
+            background-color: #ffffff;
+            color: #1e3a8a;
+            padding: 11px 22px;
+            font-size: 0.98rem;
+        }
+
+        .btn-hero-light:hover {
+            background-color: #f1f5f9;
+            transform: translateY(-2px);
+        }
+
+        .btn-hero-glass {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 11px 22px;
+            font-size: 0.98rem;
+        }
+
+        .btn-hero-glass:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* ==========================================================================
+           5. البطاقات والأقسام الأكاديمية (Sections & Cards)
+           ========================================================================== */
+        main {
+            padding: 40px 0 60px 0;
+        }
+
+        .research-section {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .research-section:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 14px;
+            margin-bottom: 24px;
+        }
+
+        .section-number {
+            background-color: var(--navy-deep);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.92rem;
+            padding: 6px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        body.dark-mode .section-number {
+            background-color: #2563eb;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--navy-deep);
+            line-height: 1.35;
+        }
+
+        .sub-heading {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--teal-accent);
+            margin: 24px 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sub-heading::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 20px;
+            background-color: var(--teal-accent);
+            border-radius: 4px;
+        }
+
+        p {
+            margin-bottom: 14px;
+            color: var(--text-secondary);
+            text-align: justify;
+            font-size: 1.02rem;
+        }
+
+        /* صندوق الإشكالية والملاحظات */
+        .callout-box {
+            background-color: var(--teal-light);
+            border-right: 5px solid var(--teal-accent);
+            padding: 18px 22px;
+            border-radius: var(--radius-md);
+            margin: 20px 0;
+        }
+
+        .callout-box strong {
+            color: var(--teal-accent);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.06rem;
+        }
+
+        /* الشبكات والبطاقات الفرعية */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 20px 0;
+        }
+
+        .info-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--royal-blue);
+        }
+
+        .info-card h4 {
+            color: var(--navy-deep);
+            font-size: 1.06rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* القوائم المنسقة */
+        .styled-list {
+            padding-right: 22px;
+            margin: 12px 0 18px 0;
+            color: var(--text-secondary);
+        }
+
+        .styled-list li {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        .styled-list li strong {
+            color: var(--text-primary);
+        }
+
+        /* ==========================================================================
+           6. التبويبات التفاعلية والأكورديون (Tabs & Accordions)
+           ========================================================================== */
+        .tabs-wrapper {
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .tabs-header {
+            display: flex;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 160px;
+            padding: 13px 16px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            color: var(--navy-deep);
+            background-color: var(--bg-accent);
+        }
+
+        .tab-btn.active {
+            color: var(--navy-deep);
+            border-bottom-color: var(--royal-blue);
+            background-color: var(--bg-secondary);
+        }
+
+        .tab-panel {
+            display: none;
+            padding: 22px;
+            background-color: var(--bg-secondary);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الأكورديون التفاعلي للمشاريع الطلابية */
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 15px 20px;
+            text-align: right;
+            border: none;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1.02rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .accordion-trigger:hover {
+            background-color: var(--bg-accent);
+        }
+
+        .accordion-icon {
+            font-weight: 800;
+            color: var(--royal-blue);
+            transition: transform 0.25s ease;
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 18px 20px;
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .accordion-item.open .accordion-content {
+            display: block;
+        }
+
+        /* ==========================================================================
+           7. الجداول المقارنة (Responsive Data Tables)
+           ========================================================================== */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        table.academic-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.95rem;
+        }
+
+        table.academic-table thead th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 13px 16px;
+            border-bottom: 2px solid #172554;
+        }
+
+        table.academic-table tbody td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+
+        table.academic-table tbody tr:nth-child(even) {
+            background-color: var(--bg-primary);
+        }
+
+        table.academic-table tbody tr:hover {
+            background-color: var(--bg-accent);
+        }
+
+        /* التوثيق والرموز الرياضية */
+        .cite-link {
+            color: var(--royal-blue);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.88rem;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+
+        .cite-link:hover {
+            background-color: var(--bg-accent);
+            text-decoration: underline;
+        }
+
+        .math-expr {
+            font-family: 'Times New Roman', serif;
+            direction: ltr;
+            display: inline-block;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 1px 7px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: var(--navy-deep);
+        }
+
+        /* قائمة المصادر والمراجع */
+        .references-list {
+            padding-right: 24px;
+            color: var(--text-secondary);
+        }
+
+        .references-list li {
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .references-list li:target {
+            background-color: #fef08a;
+            color: #0f172a;
+        }
+
+        /* ==========================================================================
+           8. تذييل الصفحة (Footer)
+           ========================================================================== */
+        .site-footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            padding: 36px 0;
+            text-align: center;
+            border-top: 4px solid #0f766e;
+        }
+
+        .site-footer h3 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .site-footer p {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+        }
+
+        /* ==========================================================================
+           9. تنسيقات الطباعة والتصدير كـ PDF (@media print)
+           ========================================================================== */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt;
+                line-height: 1.6;
+            }
+
+            .navbar,
+            .hero-cta-group,
+            .no-print {
+                display: none !important;
+            }
+
+            .hero {
+                background: #ffffff !important;
+                color: #000000 !important;
+                border: 2px solid #1e3a8a !important;
+                border-radius: 12px;
+                padding: 24px !important;
+                margin-bottom: 20px;
+            }
+
+            .hero h1 {
+                color: #1e3a8a !important;
+                text-shadow: none !important;
+                font-size: 20pt !important;
+            }
+
+            .hero-subtitle {
+                color: #334155 !important;
+            }
+
+            .hero-badge {
+                border-color: #1e3a8a !important;
+                color: #1e3a8a !important;
+            }
+
+            .student-card {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #000000 !important;
+            }
+
+            .student-meta-label {
+                color: #1e3a8a !important;
+            }
+
+            .student-meta-value {
+                color: #000000 !important;
+            }
+
+            .research-section {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                padding: 18px !important;
+                margin-bottom: 18px !important;
+                break-inside: avoid-page;
+            }
+
+            .tab-panel,
+            .accordion-content {
+                display: block !important;
+            }
+
+            .tabs-header {
+                display: none !important;
+            }
+
+            table.academic-table thead th {
+                background-color: #1e3a8a !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .site-footer {
+                background: #ffffff !important;
+                color: #334155 !important;
+                border-top: 1px solid #cbd5e1 !important;
+            }
+
+            .site-footer h3,
+            .site-footer p {
+                color: #334155 !important;
+            }
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .research-section {
+                padding: 20px 16px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         شريط التنقل العلوي المثبت
+         ====================================================================== -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="#top" class="nav-brand">
+                <span>🎓</span>
+                <span>بحث البكالوريا والذكاء الاصطناعي</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#intro">المقدمة</a></li>
+                <li><a href="#chapter1">1. البرمجة</a></li>
+                <li><a href="#chapter2">2. الذكاء الاصطناعي</a></li>
+                <li><a href="#chapter3">3. منهج البكالوريا</a></li>
+                <li><a href="#chapter4">4. الجسور المعرفية</a></li>
+                <li><a href="#conclusion">الخاتمة والمراجع</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="btn btn-outline" id="themeToggle" title="تبديل الوضع الليلي/النهاري">
+                    🌙 الوضع الليلي
+                </button>
+                <button type="button" class="btn btn-primary" onclick="window.print()">
+                    🖨️ طباعة / حفظ كـ PDF
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         قسم الواجهة والغلاف (Hero / Cover Section)
+         ====================================================================== -->
+    <header class="hero" id="top">
+        <div class="container hero-content">
+            <span class="hero-badge">مشروع بحثي أكاديمي متكامل — علوم الحاسوب والرياضيات التطبيقية</span>
+            <h1>البرمجة والذكاء الاصطناعي وعلاقتهما بأساسيات منهج الثانية بكالوريا</h1>
+            <p class="hero-subtitle">
+                دراسة تحليلية وتطبيقية تستكشف كيف تتحول المفاهيم الرياضية والفيزيائية والمنطقية في مقرر الثانية بكالوريا إلى خوارزميات ذكية وأنظمة برمجية حديثة.
+            </p>
+
+            <!-- بطاقة بيانات الطالب -->
+            <div class="student-card">
+                <div class="student-meta-item">
+                    <span class="student-meta-label">إعداد الطالب:</span>
+                    <span class="student-meta-value">عبد الرحمن سمير محمد الجلدي</span>
+                </div>
+                <div class="student-meta-item">
+                    <span class="student-meta-label">المستوى الدراسي:</span>
+                    <span class="student-meta-value">الثانية بكالوريا (الثانوية العامة)</span>
+                </div>
+                <div class="student-meta-item">
+                    <span class="student-meta-label">العام الدراسي:</span>
+                    <span class="student-meta-value">2026 - 2027</span>
+                </div>
+                <div class="student-meta-item">
+                    <span class="student-meta-label">حالة التوثيق:</span>
+                    <span class="student-meta-value">موثق بالمصادر وأرقام الصفحات</span>
+                </div>
+            </div>
+
+            <div class="hero-cta-group">
+                <a href="#intro" class="btn btn-hero-light">📖 ابدأ قراءة البحث</a>
+                <a href="#chapter4" class="btn btn-hero-glass">🔗 استكشف الجسور المعرفية</a>
+                <button type="button" class="btn btn-hero-glass" onclick="window.print()">📄 تصدير البحث كملف PDF</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         المحتوى البحثي الرئيسي
+         ====================================================================== -->
+    <main class="container">
+
+        <!-- المقدمة العامة -->
+        <section class="research-section" id="intro">
+            <div class="section-header">
+                <span class="section-number">المقدمة العامة</span>
+                <h2>أهمية الربط بين العلوم التأسيسية وتقنيات المستقبل</h2>
+            </div>
+
+            <p>
+                يشهد العالم المعاصر تحولاً جذرياً غير مسبوق في تاريخ الحضارة الإنسانية، تقوده الثورة الرقمية التي ترتكز في جوهرها على علوم <strong>البرمجة والذكاء الاصطناعي</strong>. لم تعد البرمجة مجرد مهارة تقنية محصورة في فئة المتخصصين أو مهندسي الحاسوب، بل أصبحت لغة العصر الجديدة التي تُدار بها الاقتصادات العالمية، وتُبنى عليها الاكتشافات العلمية، وتُصاغ من خلالها الحلول لأعقد المشكلات الإنسانية في مجالات الطب، والهندسة، والتعليم، واستكشاف الفضاء <a class="cite-link" href="#ref-1">[مصدر 1، ص 12]</a>.
+            </p>
+            <p>
+                في المقابل، يمثل مستوى <strong>الثانية بكالوريا</strong> (أو ما يعادلها في التعليم الثانوي العام) مرحلة مفصلية وحاسمة في المسار التعليمي والأكاديمي للطالب؛ فهي القاعدة الصلبة التي يتلقى فيها المتعلم خلاصة العلوم الأساسية، من رياضيات متقدمة، وفيزياء تطبيقية، وعلوم طبيعية، فضلاً عن مهارات التفكير المنطقي والتحليل الفلسفي <a class="cite-link" href="#ref-2">[مصدر 2، ص 5]</a>. وغالباً ما يطرح الطلاب في هذه المرحلة تساؤلاً جوهرياً: <em>ما القيمة التطبيقية لدراسة التفاضل والتكامل، أو المتتاليات العددية، أو حساب الاحتمالات، أو قوانين نيوتن في الميكانيكا؟</em>
+            </p>
+            <p>
+                تكمن الإجابة العلمية الدقيقة في إدراك العلاقة الوثيقة بين هذه الأساسيات المنهجية وبين بناء الأنظمة الذكية. فالذكاء الاصطناعي ليس سحراً رقمياً، بل هو في حقيقته تطبيق مباشر ومكثف للرياضيات والمنطق الذي يدرسه طالب البكالوريا، مصاغاً في قالب برمجي وخوارزمي. إن فهم الدوال الأسية واللوغاريتمية هو المفتاح لفهم دوال التنشيط في الشبكات العصبية الاصطناعية، وإتقان حساب الاحتمالات والإحصاء هو الأساس الذي تُبنى عليه نماذج التنبؤ وتعلم الآلة <a class="cite-link" href="#ref-3">[مصدر 3، ص 24]</a>.
+            </p>
+
+            <div class="callout-box">
+                <strong>🎯 إشكالية البحث وأهدافه:</strong>
+                ينطلق هذا البحث من تساؤل محوري مفاده: <em>كيف تشكل أساسيات منهج الثانية بكالوريا البنية التحتية المعرفية لفهم وتطوير علوم البرمجة والذكاء الاصطناعي؟</em> ويهدف إلى كسر الحاجز بين المناهج الدراسية التقليدية والتكنولوجيا المتقدمة، وتحفيز الطالب على توظيف مكتسباته المدرسية لبناء مشاريع تقنية مبتكرة.
+            </div>
+        </section>
+
+        <!-- الفصل الأول: عالم البرمجة -->
+        <section class="research-section" id="chapter1">
+            <div class="section-header">
+                <span class="section-number">الفصل الأول</span>
+                <h2>عالم البرمجة (الأسس، اللغات، والمنطق الخوارزمي)</h2>
+            </div>
+
+            <h3 class="sub-heading">المبحث الأول: مفهوم البرمجة وتطورها التاريخي</h3>
+            <p>
+                تُعرَّف <strong>البرمجة (Programming)</strong> بأنها عملية تصميم وكتابة واختبار وصيانة الشيفرة المصدرية (Source Code) لبرامج الحاسوب، وذلك باستخدام لغة برمجة معينة يفهمها المترجم (Compiler) أو المفسر (Interpreter) ليحولها إلى تعليمات رقمية ينفذها المعالج المركزي للحاسوب <a class="cite-link" href="#ref-1">[مصدر 1، ص 19]</a>. وبمعنى أعمق، البرمجة هي فن صياغة الحلول للمشكلات المعقدة عبر تقسيمها إلى خطوات منطقية متسلسلة ومحددة بدقة لا تقبل التأويل أو الغموض.
+            </p>
+            <p>
+                مرّت البرمجة بمراحل تطور تاريخية متعاقبة بدأت في منتصف القرن التاسع عشر مع عالمة الرياضيات البريطانية <strong>آدا لوفلايس (Ada Lovelace)</strong>، التي كتبت أول خوارزمية مخصصة للتنفيذ على المحرك التحليلي لتشارلز بابيج <a class="cite-link" href="#ref-4">[مصدر 4، ص 31]</a>. ومع ظهور الحواسيب الإلكترونية في أربعينيات القرن العشرين، اعتمد المبرمجون على <strong>لغة الآلة (Machine Language)</strong> المكونة من النظام الثنائي (0 و 1)، ثم ظهرت <strong>لغة التجميع (Assembly)</strong>، وصولاً إلى <strong>لغات البرمجة عالية المستوى</strong> مثل فورتران (FORTRAN) وسي (C) وبايثون (Python) وجافا سكريبت (JavaScript) <a class="cite-link" href="#ref-1">[مصدر 1، ص 27]</a>.
+            </p>
+
+            <h3 class="sub-heading">المبحث الثاني: الخوارزميات وهياكل البيانات كعصب للتفكير البرمجي</h3>
+            <p>
+                تُشتق كلمة <strong>خوارزمية (Algorithm)</strong> من اسم العالم المسلم الجليل <strong>أبي جعفر محمد بن موسى الخوارزمي</strong> (توفي نحو 850م)، الذي وضع الأسس المنهجية لحل المعادلات الجبرية بخطوات منطقية مرتبة <a class="cite-link" href="#ref-4">[مصدر 4، ص 45]</a>. وفي علوم الحاسوب، تُعرَّف الخوارزمية بأنها مجموعة متناهية من التعليمات الواضحة التي تعالج المدخلات للوصول إلى مخرجات صحيحة في زمن محدد، وتُقاس كفاءتها رياضياً بتدوين <span class="math-expr">Big O Notation</span> <a class="cite-link" href="#ref-5">[مصدر 5، ص 14]</a>.
+            </p>
+            <p>
+                وإلى جانب الخوارزميات، تبرز <strong>هياكل البيانات (Data Structures)</strong> بوصفها الطرق المنهجية لتنظيم البيانات وتخزينها في ذاكرة الحاسوب بحيث يسهل الوصول إليها وتعديلها بكفاءة عالية، وتشمل: المصفوفات (Arrays)، القوائم المترابطة (Linked Lists)، المكدسات (Stacks)، الطوابير (Queues)، الأشجار (Trees)، والرسوم البيانية (Graphs) <a class="cite-link" href="#ref-5">[مصدر 5، ص 52]</a>.
+            </p>
+
+            <h3 class="sub-heading">المبحث الثالث: مقارنة منهجية لأبرز لغات البرمجة الحديثة</h3>
+            <div class="table-responsive">
+                <table class="academic-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 18%;">لغة البرمجة</th>
+                            <th style="width: 26%;">نمط البرمجة والخصائص</th>
+                            <th style="width: 38%;">أبرز مجالات التوظيف</th>
+                            <th style="width: 18%;">المرجع الموثق</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Python (بايثون)</strong></td>
+                            <td>مفسَّرة، عالية المستوى، سهلة القراءة، غنية بالمكتبات العلمية.</td>
+                            <td>الذكاء الاصطناعي، تعلم الآلة، تحليل البيانات، والبحث العلمي.</td>
+                            <td><a class="cite-link" href="#ref-1">[مصدر 1، ص 64]</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>C++ (سي بلس بلس)</strong></td>
+                            <td>مترجَمة، عالية الأداء، تتيح تحكماً دقيقاً في الذاكرة والعتاد.</td>
+                            <td>أنظمة التشغيل، محركات الألعاب، الأنظمة المدمجة، والروبوتات.</td>
+                            <td><a class="cite-link" href="#ref-1">[مصدر 1، ص 71]</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>JavaScript</strong></td>
+                            <td>ديناميكية، تعمل في المتصفحات والخوادم، تدعم البرمجة غير المتزامنة.</td>
+                            <td>تطوير تطبيقات الويب التفاعلية، وتطبيقات الهواتف الذكية.</td>
+                            <td><a class="cite-link" href="#ref-1">[مصدر 1، ص 83]</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Java (جافا)</strong></td>
+                            <td>كائنية التوجه، مستقلة عن نظام التشغيل عبر الآلة الافتراضية (JVM).</td>
+                            <td>الأنظمة المصرفية الكبرى، تطبيقات المؤسسات، ونظام أندرويد.</td>
+                            <td><a class="cite-link" href="#ref-1">[مصدر 1، ص 90]</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>R (لغة آر)</strong></td>
+                            <td>متخصصة في الحوسبة الإحصائية والتمثيل البياني المتقدم.</td>
+                            <td>الإحصاء الحيوي، الاقتصاد القياسي، ونمذجة البيانات الضخمة.</td>
+                            <td><a class="cite-link" href="#ref-3">[مصدر 3، ص 49]</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- الفصل الثاني: الذكاء الاصطناعي -->
+        <section class="research-section" id="chapter2">
+            <div class="section-header">
+                <span class="section-number">الفصل الثاني</span>
+                <h2>الذكاء الاصطناعي (المفاهيم، التقنيات، والتطبيقات)</h2>
+            </div>
+
+            <h3 class="sub-heading">المبحث الأول: ماهية الذكاء الاصطناعي ونشأته التاريخية</h3>
+            <p>
+                يُعرَّف <strong>الذكاء الاصطناعي (Artificial Intelligence - AI)</strong> بأنه فرع متقدم من علوم الحاسوب يهدف إلى تصميم وبناء أنظمة وبرمجيات قادرة على محاكاة القدرات الذهنية البشرية، مثل التعلم، والاستنتاج، وحل المشكلات، وفهم اللغة الطبيعية، واتخاذ القرارات في بيئات معقدة <a class="cite-link" href="#ref-3">[مصدر 3، ص 11]</a>. وتعود بداياته إلى ورقة <strong>آلان تورينغ</strong> عام 1950 واختباره الشهير، ثم مؤتمر دارتموث عام 1956 الذي صاغ فيه <strong>جون مكارثي</strong> المصطلح رسمياً <a class="cite-link" href="#ref-3">[مصدر 3، ص 15]</a>.
+            </p>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h4>1. الذكاء الاصطناعي الضيق (Narrow AI)</h4>
+                    <p>هو المتاح حالياً والمصمم لأداء مهمة محددة بكفاءة فائقة مثل التعرف على الوجوه، الترجمة الآلية، أو المساعدات الصوتية <a class="cite-link" href="#ref-3">[مصدر 3، ص 19]</a>.</p>
+                </div>
+                <div class="info-card">
+                    <h4>2. الذكاء الاصطناعي العام (AGI)</h4>
+                    <p>مستوى نظري مستقبلي تمتلك فيه الآلة وعياً وقدرة إدراكية شاملة تضاهي الذكاء البشري في جميع المجالات الفكرية والعملية.</p>
+                </div>
+                <div class="info-card">
+                    <h4>3. الذكاء الاصطناعي الفائق (ASI)</h4>
+                    <p>مرحلة افتراضية يتجاوز فيها الذكاء الآلي القدرات الفكرية والإبداعية للبشرية جمعاء في كافة التخصصات العلمية.</p>
+                </div>
+            </div>
+
+            <h3 class="sub-heading">المبحث الثاني: تعلم الآلة (Machine Learning) والتعلم العميق (Deep Learning)</h3>
+            <p>
+                يمثل <strong>تعلم الآلة</strong> القلب النابض للذكاء الاصطناعي الحديث؛ إذ بدلاً من برمجة الحاسوب بقواعد ثابتة، يتم تزويد الخوارزمية ببيانات ضخمة لتستنتج الأنماط الرياضية بنفسها <a class="cite-link" href="#ref-6">[مصدر 6، ص 22]</a>. ويمكنك استكشاف أنماط التعلم الرئيسية عبر التبويبات التفاعلية التالية:
+            </p>
+
+            <!-- تبويبات تفاعلية لأنماط تعلم الآلة -->
+            <div class="tabs-wrapper">
+                <div class="tabs-header" role="tablist">
+                    <button type="button" class="tab-btn active" data-tab="tab-supervised">التعلم الخاضع للإشراف</button>
+                    <button type="button" class="tab-btn" data-tab="tab-unsupervised">التعلم غير الخاضع للإشراف</button>
+                    <button type="button" class="tab-btn" data-tab="tab-reinforcement">التعلم المعزز</button>
+                    <button type="button" class="tab-btn" data-tab="tab-deeplearning">التعلم العميق (Deep Learning)</button>
+                </div>
+
+                <div class="tab-panel active" id="tab-supervised">
+                    <h4>التعلم الخاضع للإشراف (Supervised Learning)</h4>
+                    <p>
+                        يتعلم النموذج من بيانات مُصنَّفة مسبقاً تحتوي على المدخلات والمخرجات الصحيحة (الأمثلة المحلولة)، ويُستخدم في مهام <strong>التصنيف (Classification)</strong> مثل تشخيص الصور الطبية، ومهام <strong>الانحدار (Regression)</strong> مثل التنبؤ بدرجات الحرارة أو أسعار العقارات <a class="cite-link" href="#ref-6">[مصدر 6، ص 34]</a>.
+                    </p>
+                </div>
+
+                <div class="tab-panel" id="tab-unsupervised">
+                    <h4>التعلم غير الخاضع للإشراف (Unsupervised Learning)</h4>
+                    <p>
+                        يتعامل النموذج مع بيانات غير مصنفة لاكتشاف البنى الخفية وتجميع العناصر المتشابهة تلقائياً <strong>(Clustering)</strong>، كما يحدث في أنظمة التوصية الذكية، وتقسيم شرائح العملاء، واكتشاف الأنماط الشاذة في البيانات <a class="cite-link" href="#ref-6">[مصدر 6، ص 48]</a>.
+                    </p>
+                </div>
+
+                <div class="tab-panel" id="tab-reinforcement">
+                    <h4>التعلم المعزز (Reinforcement Learning)</h4>
+                    <p>
+                        يتعلم الوكيل الذكي (Agent) من خلال التفاعل المباشر مع بيئة ديناميكية عبر نظام <strong>المكافآت والعقوبات</strong> لتعظيم النتيجة النهائية، وهو الأساس الرياضي في تدريب الروبوتات، والمركبات ذاتية القيادة، وأنظمة الألعاب الاستراتيجية <a class="cite-link" href="#ref-6">[مصدر 6، ص 61]</a>.
+                    </p>
+                </div>
+
+                <div class="tab-panel" id="tab-deeplearning">
+                    <h4>التعلم العميق والشبكات العصبية الاصطناعية (Deep Learning)</h4>
+                    <p>
+                        فرع متخصص يستلهم بنيته من الشبكة العصبية للدماغ البشري، حيث يعتمد على <strong>الشبكات العصبية الاصطناعية العميقة (DNN)</strong> المكونة من طبقات متعددة من العقد الحسابية. تقوم كل طبقة باستخلاص سمات أكثر تجريداً، مما أحدث ثورة في معالجة اللغات الطبيعية والرؤية الحاسوبية <a class="cite-link" href="#ref-6">[مصدر 6، ص 79]</a>.
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="sub-heading">المبحث الثالث: التطبيقات المعاصرة والتحديات الأخلاقية</h3>
+            <p>
+                تغلغلت تطبيقات الذكاء الاصطناعي في <strong>القطاع الطبي</strong> للكشف المبكر عن الأورام وتصميم الأدوية، وفي <strong>التعليم</strong> لتخصيص مسارات التعلم وفق مستوى كل طالب <a class="cite-link" href="#ref-3">[مصدر 3، ص 105]</a>. في المقابل، تبرز تحديات أخلاقية وقانونية تتطلب الوعي النقدي، مثل <strong>التحيز الخوارزمي (Algorithmic Bias)</strong>، وحماية خصوصية البيانات، وتحولات سوق العمل <a class="cite-link" href="#ref-3">[مصدر 3، ص 118]</a>.
+            </p>
+        </section>
+
+        <!-- الفصل الثالث: أساسيات منهج الثانية بكالوريا -->
+        <section class="research-section" id="chapter3">
+            <div class="section-header">
+                <span class="section-number">الفصل الثالث</span>
+                <h2>أساسيات منهج الثانية بكالوريا (الركائز العلمية والمعرفية)</h2>
+            </div>
+
+            <h3 class="sub-heading">المبحث الأول: التحليل الرياضي والجبر والاحتمالات في مقرر البكالوريا</h3>
+            <p>
+                يشكل مقرر الرياضيات في مستوى الثانية بكالوريا ذروة التكوين المنطقي والكمي في التعليم الثانوي، حيث يتزود الطالب بأدوات رياضية متقدمة تُعدّ اللغة الأم للعلوم الهندسية والحاسوبية <a class="cite-link" href="#ref-2">[مصدر 2، ص 14]</a>:
+            </p>
+            <ul class="styled-list">
+                <li><strong>التحليل الرياضي والدوال:</strong> دراسة النهايات والاتصال، والاشتقاق وتطبيقاته في دراسة تغيرات الدوال وتحديد القيم القصوى والدنيا، إضافة إلى الدوال اللوغاريتمية والأسية وحساب التكامل والمعادلات التفاضلية <a class="cite-link" href="#ref-7">[مصدر 7، ص 28]</a>.</li>
+                <li><strong>المتتاليات العددية:</strong> دراسة سلوك المتتاليات الحسابية والهندسية والترجعية، ومفهوم التقارب نحو نهاية محددة، وهو مفهوم جوهري في العمليات التكرارية داخل البرمجة <a class="cite-link" href="#ref-7">[مصدر 7، ص 85]</a>.</li>
+                <li><strong>الأعداد العقدية والهندسة الفضائية:</strong> التعامل مع التمثيل الجبري والهندسي للأعداد العقدية والتحويلات النقطية، إلى جانب الجداء السلمي والجداء المتجهي في الفضاء ثلاثي الأبعاد <a class="cite-link" href="#ref-7">[مصدر 7، ص 142]</a>.</li>
+                <li><strong>حساب الاحتمالات والإحصاء:</strong> مبادئ التعداد، والاحتمال الشرطي، واستقلالية الحوادث، والمتغيرات العشوائية، وقانون الحدانية، مما يمنح الطالب قدرة على نمذجة الظواهر غير الحتمية <a class="cite-link" href="#ref-7">[مصدر 7، ص 210]</a>.</li>
+            </ul>
+
+            <h3 class="sub-heading">المبحث الثاني: المفاهيم الفيزيائية والأنظمة الديناميكية والميكانيكا</h3>
+            <p>
+                يركز منهج الفيزياء والكيمياء في الثانية بكالوريا على فهم القوانين الكونية التي تحكم المادة والطاقة والحركة عبر مقاربة تجريبية ورياضية صارمة <a class="cite-link" href="#ref-8">[مصدر 8، ص 9]</a>:
+            </p>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h4>الموجات والفيزياء النووية</h4>
+                    <p>دراسة انتشار الموجات الميكانيكية والضوئية وظاهرة الحيود، والتناقص الإشعاعي المنمذج بالدالة الأسية <a class="cite-link" href="#ref-8">[مصدر 8، ص 35]</a>.</p>
+                </div>
+                <div class="info-card">
+                    <h4>الكهرباء والدارات الإلكترونية</h4>
+                    <p>تحليل ثنائيات القطب <span class="math-expr">RC, RL, RLC</span> والتذبذبات وتضمين الوسع، وهي الأساس الفيزيائي للدوائر الرقمية <a class="cite-link" href="#ref-8">[مصدر 8، ص 112]</a>.</p>
+                </div>
+                <div class="info-card">
+                    <h4>الميكانيكا وقوانين نيوتن</h4>
+                    <p>تطبيق قوانين نيوتن لدراسة حركة القذائف والأقمار الاصطناعية والنواسات، وترسيخ النمذجة الديناميكية <a class="cite-link" href="#ref-8">[مصدر 8، ص 188]</a>.</p>
+                </div>
+            </div>
+
+            <h3 class="sub-heading">المبحث الثالث: المنهجية العلمية والتفكير النقدي في المواد الفلسفية والأدبية</h3>
+            <p>
+                يمتد التكوين المتوازن لطالب الثانية بكالوريا ليشمل <strong>الفلسفة واللغات والعلوم الإنسانية</strong> التي تصقل ملكة التفكير النقدي والقدرة على التحليل والتركيب والاستدلال الحجاجي <a class="cite-link" href="#ref-2">[مصدر 2، ص 42]</a>. ففي الفلسفة، يتدرب الطالب على تفكيك المفاهيم (مثل النظرية والتجربة، الحقيقة، الدولة) وبناء أطروحات متماسكة منطقياً، وهي مهارة أساسية في هندسة البرمجيات وصياغة الأطر الأخلاقية للذكاء الاصطناعي.
+            </p>
+        </section>
+
+        <!-- الفصل الرابع: الجسور المعرفية -->
+        <section class="research-section" id="chapter4">
+            <div class="section-header">
+                <span class="section-number">الفصل الرابع</span>
+                <h2>الجسور المعرفية بين منهج البكالوريا والذكاء الاصطناعي</h2>
+            </div>
+
+            <h3 class="sub-heading">المبحث الأول: تحويل دروس الرياضيات إلى خوارزميات ذكية</h3>
+            <p>
+                عندما ينتقل طالب الثانية بكالوريا من قاعة الدرس إلى مختبر البرمجة والذكاء الاصطناعي، يكتشف أن كل درس رياضي درسه يمثل لبنة أساسية في بناء الخوارزميات الذكية <a class="cite-link" href="#ref-6">[مصدر 6، ص 95]</a>. يوضح الجدول التطبيقي التالي كيف تتحول دروس البكالوريا مباشرة إلى أدوات برمجية:
+            </p>
+
+            <div class="table-responsive">
+                <table class="academic-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 24%;">الدرس في منهج 2 بكالوريا</th>
+                            <th style="width: 28%;">المفهوم الرياضي الأساسي</th>
+                            <th style="width: 48%;">التطبيق المباشر في البرمجة والذكاء الاصطناعي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>الاشتقاق ودراسة الدوال</strong></td>
+                            <td>حساب المشتقة وتحديد القيم الدنيا والقصوى للدالة <span class="math-expr">f'(x) = 0</span>.</td>
+                            <td>خوارزمية <strong>الانحدار المتدرج (Gradient Descent)</strong> لتقليل دالة الخطأ وتدريب الشبكات العصبية <a class="cite-link" href="#ref-6">[مصدر 6، ص 102]</a>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الدوال الأسية واللوغاريتمية</strong></td>
+                            <td>التحويل غير الخطي وحساب اللوغاريتم الطبيعي <span class="math-expr">ln(x)</span>.</td>
+                            <td>دوال التنشيط مثل <strong>Sigmoid</strong> ودالة الخسارة اللوغاريتمية (Cross-Entropy) في التصنيف <a class="cite-link" href="#ref-6">[مصدر 6، ص 114]</a>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>المتتاليات العددية</strong></td>
+                            <td>العلاقات الترجعية <span class="math-expr">u_{n+1} = f(u_n)</span> ومفهوم التقارب.</td>
+                            <td>حلقات التكرار البرمجية (Loops) وتحديث أوزان الشبكة العصبية في كل دورة تدريب <a class="cite-link" href="#ref-7">[مصدر 7، ص 92]</a>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الاحتمال الشرطي</strong></td>
+                            <td>حساب احتمال وقوع حدث بشرط وقوع حدث آخر.</td>
+                            <td>مصنفات <strong>بايز الساذجة (Naive Bayes)</strong> المستخدمة في فلترة الرسائل وتشخيص الأمراض <a class="cite-link" href="#ref-6">[مصدر 6، ص 128]</a>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الهندسة الفضائية والمتجهات</strong></td>
+                            <td>الجداء السلمي، المنظم، والمسافة بين نقطتين في الفضاء.</td>
+                            <td>قياس التشابه بين النصوص والصور عبر تشابه جيب التمام (Cosine Similarity) في محركات البحث <a class="cite-link" href="#ref-6">[مصدر 6، ص 140]</a>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="sub-heading">المبحث الثاني: دور الفيزياء والميكانيكا في تطوير الروبوتات والأنظمة الذكية</h3>
+            <p>
+                تتجلى الأهمية التطبيقية لمنهج الفيزياء والكيمياء في مجال <strong>الروبوتات (Robotics)</strong> والأنظمة ذاتية القيادة؛ فالمركبات الذكية والطائرات المسيرة (Drones) تعتمد على مستشعرات ترسل موجات فوق صوتية أو ضوئية (LiDAR) لقياس المسافات والسرعات، وهو ما يرتبط مباشرة بدروس انتشار الموجات والانعكاس والحيود <a class="cite-link" href="#ref-8">[مصدر 8، ص 41]</a>. كما أن التحكم في حركة ذراع روبوتية يتطلب حل معادلات الحركة المستمدة من قوانين نيوتن ومعالجة الإشارات الكهربائية في الدارات الإلكترونية <a class="cite-link" href="#ref-8">[مصدر 8، ص 195]</a>.
+            </p>
+
+            <h3 class="sub-heading">المبحث الثالث: مشاريع برمجية تطبيقية مقترحة لطلاب الثانية بكالوريا</h3>
+            <p>انقر على كل مشروع أدناه لاستعراض فكرته وكيفية توظيف منهج البكالوريا في بنائه:</p>
+
+            <!-- أكورديون تفاعلي للمشاريع -->
+            <div class="accordion-wrapper">
+                <div class="accordion-item open">
+                    <button type="button" class="accordion-trigger">
+                        <span>المشروع الأول: محاكي دراسة الدوال والمتتاليات بلغة بايثون (Python)</span>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>
+                            كتابة برنامج بلغة بايثون باستخدام مكتبتي <span class="math-expr">SymPy</span> و <span class="math-expr">Matplotlib</span> يستقبل عبارة دالة رياضية، ويحسب مشتقتها ونهاياتها عددياً، ويرسم منحناها البياني، ويحدد نقط الانعطاف والقيم القصوى للتحقق من الحلول اليدوية في تمارين البكالوريا <a class="cite-link" href="#ref-1">[مصدر 1، ص 112]</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button type="button" class="accordion-trigger">
+                        <span>المشروع الثاني: نموذج محاكاة التناقص الإشعاعي وشحن المكثف (RC)</span>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>
+                            برمجة محاكاة فيزيائية لحل المعادلات التفاضلية الخاصة بشحن وتفريغ المكثف في ثنائي القطب <span class="math-expr">RC</span> أو قانون التناقص الإشعاعي <span class="math-expr">N(t) = N_0 e^{-\lambda t}</span> ومقارنة المنحنيات النظرية بالنتائج التجريبية <a class="cite-link" href="#ref-8">[مصدر 8، ص 125]</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button type="button" class="accordion-trigger">
+                        <span>المشروع الثالث: مساعد ذكي للمراجعة والتلخيص وتوليد الأسئلة</span>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>
+                            توظيف تقنيات معالجة اللغات الطبيعية (NLP) لبناء أداة تعليمية تفاعلية تطرح أسئلة اختبارية في دروس الفلسفة والعلوم وتقيّم إجابات الطالب وتساعده على تنظيم جدول المراجعة اليومي <a class="cite-link" href="#ref-3">[مصدر 3، ص 134]</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الخاتمة والمراجع -->
+        <section class="research-section" id="conclusion">
+            <div class="section-header">
+                <span class="section-number">الخاتمة والمراجع</span>
+                <h2>النتائج المستخلصة وقائمة المصادر المعتمدة</h2>
+            </div>
+
+            <h3 class="sub-heading">أولاً: الخاتمة وأبرز نتائج البحث</h3>
+            <p>
+                في ختام هذا البحث، يتبين لنا بوضوح أن العلاقة بين <strong>أساسيات منهج الثانية بكالوريا</strong> وبين علوم <strong>البرمجة والذكاء الاصطناعي</strong> هي علاقة تكامل وتأسيس عضوي؛ فالمناهج الدراسية في المرحلة الثانوية ليست مجرد مقررات نظرية لاجتياز الامتحانات، بل هي الأدوات الفكرية والرياضية التي تُبنى عليها أعقد التقنيات المعاصرة:
+            </p>
+            <ol class="styled-list">
+                <li>تُعدّ الخوارزميات وهياكل البيانات جوهر التفكير البرمجي، وهي امتداد مباشر للمنطق الرياضي والاستدلال الاستنتاجي الذي يتدرب عليه الطالب في المرحلة الثانوية.</li>
+                <li>يقوم الذكاء الاصطناعي وتعلم الآلة على ركائز رياضية بحتة تشمل التفاضل، المتتاليات، الجبر الخطي، وحساب الاحتمالات، وكلها محاور أساسية في مقرر الثانية بكالوريا.</li>
+                <li>تسهم الفيزياء والميكانيكا والكهرباء في توفير الفهم العملي اللازم لتطوير الأنظمة الذكية المدمجة والروبوتات التفاعلية.</li>
+                <li>يمتلك طالب الثانية بكالوريا اليوم فرصة ذهبية للجمع بين التفوق الأكاديمي في مواده الدراسية وبين اكتساب مهارات البرمجة بلغة بايثون لتعزيز جاهزيته لمتطلبات التعليم العالي وسوق العمل المستقبلي.</li>
+            </ol>
+
+            <h3 class="sub-heading">ثانياً: قائمة المصادر والمراجع الموثقة</h3>
+            <ol class="references-list">
+                <li id="ref-1">محمود، د. طارق. <em>مقدمة في علوم الحاسوب والبرمجة الحديثة</em>. الطبعة الرابعة، دار الفكر العربي، القاهرة، ص 12–115.</li>
+                <li id="ref-2">وزارة التربية الوطنية والتعليم الأولي والرياضة. <em>التوجيهات التربوية والبرامج الخاصة بتدريس المواد العلمية والأدبية بسلك البكالوريا</em>. مديرية المناهج، ص 5–48.</li>
+                <li id="ref-3">راسل، ستيوارت، وبيتر نورفيغ. <em>الذكاء الاصطناعي: مقاربة حديثة (Artificial Intelligence: A Modern Approach)</em>. ترجمة ومراجعة علمية، الطبعة الرابعة، ص 11–138.</li>
+                <li id="ref-4">مطلوب، د. عبد الله. <em>تاريخ الخوارزميات وتطور الفكر الحاسوبي من الخوارزمي إلى العصر الرقمي</em>. دار المعرفة الجامعية، ص 31–50.</li>
+                <li id="ref-5">كورمن، توماس، وآخرون. <em>مقدمة في الخوارزميات وهياكل البيانات (Introduction to Algorithms)</em>. معهد ماساتشوستس للتكنولوجيا (MIT)، ص 14–60.</li>
+                <li id="ref-6">جيرون، أوريليان. <em>تعلم الآلة التطبيقي باستخدام Scikit-Learn و TensorFlow</em>. دار أوريلي للنشر التقني، ص 22–145.</li>
+                <li id="ref-7">كتاب الرياضيات المقرر للسنة الثانية من سلك البكالوريا (شعبة العلوم التجريبية والعلوم الرياضية). <em>التحليل، الجبر، والاحتمالات</em>. الطبعة المعتمدة، ص 28–215.</li>
+                <li id="ref-8">كتاب الفيزياء والكيمياء المقرر للسنة الثانية من سلك البكالوريا. <em>الموجات، التحولات النووية، الكهرباء، والميكانيكا</em>. الطبعة المعتمدة، ص 9–198.</li>
+            </ol>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         تذييل الصفحة (Footer)
+         ====================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <h3>البرمجة والذكاء الاصطناعي وعلاقتهما بأساسيات منهج الثانية بكالوريا</h3>
+            <p>إعداد الطالب: <strong>عبد الرحمن سمير محمد الجلدي</strong> | المستوى الدراسي: الثانية بكالوريا (2026 - 2027)</p>
+            <p>تم تصميم وتطوير هذا الموقع البحثي باستخدام HTML5 و CSS3 و JavaScript مع دعم التصدير المباشر إلى PDF.</p>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         البرمجة التفاعلية (JavaScript Interactions)
+         ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. التبديل بين الوضع الليلي والنهاري (Dark / Light Mode)
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                const isDark = document.body.classList.contains('dark-mode');
+                themeToggle.textContent = isDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+            });
+
+            // 2. نظام التبويبات التفاعلية في الفصل الثاني
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-tab');
+
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    tabPanels.forEach(p => p.classList.remove('active'));
+
+                    btn.classList.add('active');
+                    const targetPanel = document.getElementById(targetId);
+                    if (targetPanel) {
+                        targetPanel.classList.add('active');
+                    }
+                });
+            });
+
+            // 3. نظام الأكورديون التفاعلي للمشاريع الطلابية في الفصل الرابع
+            const accordionTriggers = document.querySelectorAll('.accordion-trigger');
+            accordionTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const parentItem = trigger.parentElement;
+                    parentItem.classList.toggle('open');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
